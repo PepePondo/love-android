@@ -91,12 +91,12 @@ jobs:
           KEYSTORE_BASE64: ${{ secrets.PORTHUB_KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.PORTHUB_KEYSTORE_PASSWORD }}
         run: |
-          printf '%s' "$KEYSTORE_BASE64" | tr -d '
- ' | base64 --decode > "$RUNNER_TEMP/porthub.jks"
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > "$RUNNER_TEMP/porthub.jks"
           export PORTHUB_KEYSTORE="$RUNNER_TEMP/porthub.jks"
-          export PORTHUB_KEYSTORE_PASSWORD="$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '
-')"
-          bash ./gradlew assembleNormalNoRecordRelease             -Papp.version_code=$((1000 + GITHUB_RUN_NUMBER))             -Papp.version_name="11.5a-porthub.$GITHUB_RUN_NUMBER"
+          export PORTHUB_KEYSTORE_PASSWORD="$(printf '%s' "$KEYSTORE_PASSWORD" | tr -d '\r\n')"
+          bash ./gradlew assembleNormalNoRecordRelease \
+            -Papp.version_code=$((1000 + GITHUB_RUN_NUMBER)) \
+            -Papp.version_name="11.5a-porthub.$GITHUB_RUN_NUMBER"
           rm -f "$PORTHUB_KEYSTORE"
           cp app/build/outputs/apk/normalNoRecord/release/app-normal-noRecord-release.apk "$GITHUB_WORKSPACE/love-porthub.apk"
 
@@ -105,4 +105,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag="porthub-$GITHUB_RUN_NUMBER"
-          gh release create "$tag" love-porthub.apk -R "$GITHUB_REPOSITORY"             --target "$(git rev-parse HEAD)" --latest             --title "LÖVE for PortHub (build $GITHUB_RUN_NUMBER)"             --notes "LÖVE 11.5 for Android with PortHub's patch: PortHub starts PortHubLaunchActivity with the path of a game it prepared in Internal storage/PortHub (a .love file or a folder), and LÖVE runs it from there after asking once for All files access. Installs next to the original app as org.love2d.android.porthub. Built from $(git rev-parse --short HEAD)."
+          gh release create "$tag" love-porthub.apk -R "$GITHUB_REPOSITORY" \
+            --target "$(git rev-parse HEAD)" --latest \
+            --title "LÖVE for PortHub (build $GITHUB_RUN_NUMBER)" \
+            --notes "LÖVE 11.5 for Android with PortHub's patch: PortHub starts PortHubLaunchActivity with the path of a game it prepared in Internal storage/PortHub (a .love file or a folder), and LÖVE runs it from there after asking once for All files access. Installs next to the original app as org.love2d.android.porthub. Built from $(git rev-parse --short HEAD)."
