@@ -132,6 +132,36 @@ public class GameActivity extends SDLActivity {
             getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_NEVER;
             shortEdgesMode = false;
         }
+
+        // PortHub: on-screen controls when PortHub passed a layout for this game.
+        touchControls = PortHubTouchControls.attach(this, mLayout, getIntent().getStringExtra("porthub_touch"));
+    }
+
+    private PortHubTouchControls touchControls;
+
+    // PortHub: a real controller hides the on-screen controls; touching the screen brings them back.
+    @Override
+    public boolean dispatchKeyEvent(KeyEvent event) {
+        if (touchControls != null && PortHubTouchControls.isController(event.getDevice(), event.getSource())) {
+            touchControls.hideForController();
+        }
+        return super.dispatchKeyEvent(event);
+    }
+
+    @Override
+    public boolean dispatchGenericMotionEvent(MotionEvent event) {
+        if (touchControls != null && PortHubTouchControls.isController(event.getDevice(), event.getSource())) {
+            touchControls.hideForController();
+        }
+        return super.dispatchGenericMotionEvent(event);
+    }
+
+    @Override
+    public boolean dispatchTouchEvent(MotionEvent event) {
+        if (touchControls != null && event.getActionMasked() == MotionEvent.ACTION_DOWN) {
+            touchControls.showForTouch();
+        }
+        return super.dispatchTouchEvent(event);
     }
 
     @Override

@@ -74,6 +74,9 @@ public class PortHubLaunchActivity extends Activity {
     private void openGame() {
         String path = getIntent().getStringExtra(EXTRA_GAME_PATH);
         Intent game = new Intent(Intent.ACTION_VIEW, Uri.fromFile(new File(path)), this, GameActivity.class);
+        // The game's on-screen control layout, if PortHub sent one.
+        String touch = getIntent().getStringExtra("porthub_touch");
+        if (touch != null) game.putExtra("porthub_touch", touch);
         game.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
         startActivity(game);
         finish();
