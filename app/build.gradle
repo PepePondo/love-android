@@ -38,8 +38,20 @@ android {
             ORIENTATION:project.properties["app.orientation"],
         ]
     }
+    // PortHub: release builds are signed with the shared PortHub key when CI provides it.
+    signingConfigs {
+        porthub {
+            if (System.getenv("PORTHUB_KEYSTORE")) {
+                storeFile file(System.getenv("PORTHUB_KEYSTORE"))
+                storePassword System.getenv("PORTHUB_KEYSTORE_PASSWORD")
+                keyAlias "porthub"
+                keyPassword System.getenv("PORTHUB_KEYSTORE_PASSWORD")
+            }
+        }
+    }
     buildTypes {
         release {
+            if (System.getenv("PORTHUB_KEYSTORE")) signingConfig signingConfigs.porthub
             minifyEnabled true
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

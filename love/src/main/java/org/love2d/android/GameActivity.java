@@ -468,6 +468,10 @@ public class GameActivity extends SDLActivity {
 
     @Keep
     public boolean hasExternalStoragePermission() {
+        // PortHub: on Android 11+ games in shared storage are readable with All files access.
+        if (android.os.Build.VERSION.SDK_INT >= 30 && android.os.Environment.isExternalStorageManager()) {
+            return true;
+        }
         if (ActivityCompat.checkSelfPermission(this,
                 Manifest.permission.READ_EXTERNAL_STORAGE)
                 == PackageManager.PERMISSION_GRANTED) {

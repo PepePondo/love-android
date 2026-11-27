@@ -4,7 +4,15 @@
   <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="28" />
   <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="28" tools:replace="maxSdkVersion" />
 
+  <!-- PortHub: read the games PortHub copies to Internal storage/PortHub -->
+  <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
+
   <application tools:node="merge">
+    <!-- PortHub starts this with a game's path; it asks for All files access once, then opens the game. -->
+    <activity
+        android:name="org.love2d.android.PortHubLaunchActivity"
+        android:exported="true"
+        android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar" />
     <service android:name="org.love2d.android.DownloadService" />
     <activity
         android:name="org.love2d.android.GameActivity"
