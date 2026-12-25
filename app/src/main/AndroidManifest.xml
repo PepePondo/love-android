@@ -25,6 +25,9 @@
       android:icon="@drawable/love"
       android:label="${NAME}"
       android:usesCleartextTraffic="true" >
+    <!-- PortHub: SDL offers the tilt sensor as a joystick, and games take it for a controller whose stick is held (Gravity Circuit).
+         As an environment variable this also wins over the game's own t.accelerometerjoystick, which is on by default. -->
+    <meta-data android:name="SDL_ENV.SDL_ACCELEROMETER_AS_JOYSTICK" android:value="0" />
     <activity
         android:name="org.love2d.android.GameActivity"
         android:exported="true"
