@@ -16,5 +16,6 @@
 #   public *;
 #}
 
--keep class org.love2d.android.GameActivity { *; }
+# PortHub: everything of LÖVE's, since the manifest and native code use classes by name.
+-keep class org.love2d.** { *; }
 -keep class org.libsdl.app.** { *; }

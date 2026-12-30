@@ -8,10 +8,15 @@
   <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" tools:ignore="ScopedStorage" />
 
   <application tools:node="merge">
-    <!-- PortHub starts this with a game's path; it asks for All files access once, then opens the game. -->
+    <!-- PortHub starts this with a game's path; it asks for All files access once, then opens the game.
+         In a process of its own, because the game's process ends with the game, and in a task of its own, or Android
+         would take the open game off its list of tasks. -->
     <activity
         android:name="org.love2d.android.PortHubLaunchActivity"
         android:exported="true"
+        android:process=":launch"
+        android:taskAffinity="org.love2d.android.porthub.launch"
+        android:excludeFromRecents="true"
         android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar" />
     <service android:name="org.love2d.android.DownloadService" />
     <activity

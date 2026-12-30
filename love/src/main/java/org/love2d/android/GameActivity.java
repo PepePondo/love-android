@@ -135,6 +135,8 @@ public class GameActivity extends SDLActivity {
 
         // PortHub: on-screen controls when PortHub passed a layout for this game.
         touchControls = PortHubTouchControls.attach(this, mLayout, getIntent().getStringExtra("porthub_touch"));
+        String run = getIntent().getStringExtra(PortHubLaunchActivity.EXTRA_RUN);
+        if (run != null) PortHubLaunchActivity.started(this, run);
     }
 
     private PortHubTouchControls touchControls;
@@ -292,6 +294,10 @@ public class GameActivity extends SDLActivity {
             vibrator.cancel();
         }
         super.onDestroy();
+        // PortHub: LÖVE can't start again in a process that has run a game. It has quit by now, so its files are written.
+        if (isFinishing() && getIntent().hasExtra(PortHubLaunchActivity.EXTRA_RUN)) {
+            android.os.Process.killProcess(android.os.Process.myPid());
+        }
     }
 
     @Override
